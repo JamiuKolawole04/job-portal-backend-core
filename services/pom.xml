@@ -16,6 +16,8 @@
     <name>job-portal-service</name>
     <description>Business service modules</description>
 
-    <modules></modules>
+    <modules>
+        <module>user-service</module>
+    </modules>
 
 </project>
