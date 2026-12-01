@@ -1,0 +1,22 @@
+# Build output
+target/
+*.class
+
+# IntelliJ IDEA — user-specific state
+.idea/workspace.xml
+.idea/dataSources/
+.idea/dataSources.xml
+.idea/dataSources.local.xml
+*.iml
+*.iws
+*.ipr
+
+# Tool scratch
+.playwright-mcp/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
