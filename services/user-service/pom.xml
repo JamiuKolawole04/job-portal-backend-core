@@ -10,7 +10,7 @@
 	</parent>
 
 	<artifactId>job-portal-user-service</artifactId>
-	<packaging>pom</packaging>
+	<packaging>jar</packaging>
 	<name>user-service</name>
 	<description>User Service - Auth, Profile and User Management for Job Portal</description>
 

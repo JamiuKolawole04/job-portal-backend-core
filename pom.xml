@@ -28,7 +28,6 @@
         <spring.boot.version>4.2.0</spring.boot.version>
         <spring-cloud.version>2026.0.0</spring-cloud.version>
         <jjwt.version>0.13.0</jjwt.version>
-        <lombok.version>1.18.36</lombok.version>
     </properties>
 
     <dependencyManagement>
@@ -80,8 +79,8 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.16.0</version>
                     <configuration>
-                        <source>21</source>
-                        <target>21</target>
+                        <source>${java.version}</source>
+                        <target>${java.version}</target>
                     </configuration>
                 </plugin>
 

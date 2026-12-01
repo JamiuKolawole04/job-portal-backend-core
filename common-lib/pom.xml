@@ -6,11 +6,10 @@
         <groupId>com.jay.job</groupId>
         <artifactId>job-portal-system</artifactId>
         <version>0.0.1-SNAPSHOT</version>
-        <relativePath>../pox.xml</relativePath>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>job-portal-common</artifactId>
-    <packaging>pom</packaging>
     <name>job-portal-common</name>
     <description>Shared library - enums, exceptions and DTOs for all services</description>
 
@@ -24,7 +23,7 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <scope>annotationProcessor</scope>
+            <optional>true</optional>
         </dependency>
 
         <dependency>

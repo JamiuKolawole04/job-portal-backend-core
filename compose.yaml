@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:19-alpine
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: job_portal_user
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg19_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d job_portal_user"]
+      timeout: 10s
+      retries: 5
+volumes:
+  pg19_data:
