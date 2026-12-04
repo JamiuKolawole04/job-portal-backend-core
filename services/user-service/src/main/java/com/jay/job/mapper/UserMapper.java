@@ -3,6 +3,9 @@ package com.jay.job.mapper;
 import com.jay.job.dto.response.UserResponse;
 import com.jay.job.model.User;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class UserMapper {
     public static UserResponse toDto(User user) {
         UserResponse dto = new UserResponse();
@@ -16,5 +19,9 @@ public class UserMapper {
         dto.setCreatedAt(user.getCreatedAt());
 
         return  dto;
+    }
+
+    public static List<UserResponse> toDto(List<User> users) {
+        return users.stream().map(UserMapper::toDto).collect(Collectors.toList());
     }
 }

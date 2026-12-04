@@ -4,13 +4,13 @@ package com.jay.job.controller;
 import com.jay.job.dto.response.UserResponse;
 import com.jay.job.mapper.UserMapper;
 import com.jay.job.model.User;
+import com.jay.job.payload.UpdateUserRequest;
 import com.jay.job.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RequiredArgsConstructor
 @RestController
@@ -24,5 +24,24 @@ public class UserController {
         User user = userService.getUserByEmail(email);
 
         return ResponseEntity.ok(UserMapper.toDto(user));
+    }
+
+    @PutMapping("/profile")
+    public ResponseEntity<UserResponse> updateProfile(@RequestHeader("X-User-Email") String email,
+                                                      @RequestBody UpdateUserRequest request) {
+        return ResponseEntity.ok(userService.updateProfile(email, request));
+    }
+
+    @GetMapping("/{userId}")
+    public  ResponseEntity<UserResponse> getUserById(@PathVariable Long userId) {
+        User user = userService.getUserById(userId);
+        return ResponseEntity.ok(UserMapper.toDto(user));
+    }
+
+    @GetMapping("/")
+    public ResponseEntity<List<UserResponse>> getAllUsers() {
+        List<User> users = userService.getAllUsers();
+
+        return ResponseEntity.ok(UserMapper.toDto(users));
     }
 }
