@@ -1,6 +1,5 @@
 package com.jay.job.controller;
 
-
 import com.jay.job.dto.response.UserResponse;
 import com.jay.job.mapper.UserMapper;
 import com.jay.job.model.User;
@@ -43,5 +42,20 @@ public class UserController {
         List<User> users = userService.getAllUsers();
 
         return ResponseEntity.ok(UserMapper.toDto(users));
+    }
+
+    @PatchMapping("/{userId}/suspend")
+    public ResponseEntity<UserResponse> suspendUser(@PathVariable Long userId) {
+        return ResponseEntity.ok(userService.suspendUser(userId));
+    }
+
+    @PatchMapping("/{userId}/activate")
+    public ResponseEntity<UserResponse> activateUser(@PathVariable Long userId) {
+        return ResponseEntity.ok(userService.activateUser(userId));
+    }
+
+    @DeleteMapping("/{userId}")
+    public ResponseEntity<UserResponse> deleteUser(@PathVariable Long userId) {
+        return  ResponseEntity.ok(userService.deleteUser(userId));
     }
 }
