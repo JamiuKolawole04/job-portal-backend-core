@@ -1,7 +1,7 @@
 services:
-  postgres:
+  user_db:
     image: postgres:19-alpine
-    container_name: postgres
+    container_name: job-portal-user
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
@@ -10,10 +10,28 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - pg19_data:/var/lib/postgresql
+      - pg19_user_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d job_portal_user"]
       timeout: 10s
       retries: 5
+
+  company_db:
+    image: postgres:19-alpine
+    container_name: job-portal-company
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: job_portal_company
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg19_company_data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d job_portal_company" ]
+      timeout: 10s
+      retries: 5
 volumes:
-  pg19_data:
+  pg19_user_data:
+  pg19_company_data:
