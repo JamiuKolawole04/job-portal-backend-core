@@ -57,6 +57,8 @@ public class Company {
     @Enumerated(EnumType.STRING)
     private IndustryType industryType;
 
+    private  Boolean isVerified = false;
+
     @Enumerated(EnumType.STRING)
     private CompanyStatus status;
 

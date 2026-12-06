@@ -113,17 +113,47 @@ public class CompanyServiceImpl implements CompanyService {
 
     @Override
     public List<CompanyResponse> getAllCompanies(CompanyType companyType, IndustryType industryType, CompanyStatus companyStatus) {
-        return List.of();
+
+        return companyRepository.findByFilters(companyType, industryType, companyStatus).stream().map(CompanyMapper::toResponse).collect(Collectors.toList());
     }
 
     @Override
     public CompanyResponse updateCompany(Long companyId, Long ownerId, CompanyRequest request) {
-        return null;
+        Company company = getCompanyEntityById(companyId);
+        if (!company.getName().equals(request.getName()) &&  companyRepository.existsByName(request.getName())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Company already exists. Please choose a different name");
+        }
+
+        if (request.getRegistrationNumber() !=null && !request.getRegistrationNumber().equals(company.getRegistrationNumber())
+        && companyRepository.existsByRegistrationNumber(request.getRegistrationNumber())
+        ) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Company already exists. Please choose a different registration number.");
+        }
+
+        company.setName(request.getName());
+        company.setTagline(request.getTagline());
+        company.setDescription(request.getDescription());
+        company.setLogoUrl(request.getLogoUrl());
+        company.setCoverImageUrl(request.getCoverImageUrl());
+        company.setWebsite(request.getWebsite());
+        company.setEmail(request.getEmail());
+        company.setPhone(request.getPhone());
+        company.setFoundedYear(request.getFoundedYear());
+        company.setCompanySize(request.getCompanySize());
+        company.setCompanyType(request.getCompanyType());
+        company.setIndustryType(request.getIndustryType());
+        company.setRegistrationNumber(request.getRegistrationNumber());
+        company.setSocialLinks(mapSocialLinks(request.getSocialLinks()));
+
+        return CompanyMapper.toResponse(companyRepository.save(company));
     }
 
     @Override
     public CompanyResponse verifyCompany(Long companyId) {
-        return null;
+        Company company = getCompanyEntityById(companyId);
+        company.setStatus(CompanyStatus.ACTIVE);
+        company.setIsVerified(true);
+        return CompanyMapper.toResponse(companyRepository.save(company));
     }
 
     @Override
@@ -133,11 +163,16 @@ public class CompanyServiceImpl implements CompanyService {
 
     @Override
     public CompanyResponse deactivateCompany(Long companyId) {
-        return null;
+        Company company = getCompanyEntityById(companyId);
+        company.setStatus(CompanyStatus.SUSPENDED);
+        company.setIsVerified(false);
+
+        return CompanyMapper.toResponse(companyRepository.save(company));
     }
 
     @Override
     public Company getCompanyEntityById(Long id) {
-        return null;
+        Company company = companyRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Company with this is does not exist."));
+        return company;
     }
 }
