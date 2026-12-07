@@ -157,8 +157,16 @@ public class CompanyServiceImpl implements CompanyService {
     }
 
     @Override
-    public void deleteCompany(Long companyId) {
+    public void deleteCompany(Long companyId, Long ownerId) {
+        Company company = getCompanyEntityById(companyId);
+        assertOwner(company, companyId);
+        companyRepository.delete(company);
 
+    }
+    private void assertOwner(Company company, Long ownerId) {
+        if (!company.getOwnerId().equals(ownerId)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "You are not the owner of this company");
+        }
     }
 
     @Override
@@ -172,7 +180,7 @@ public class CompanyServiceImpl implements CompanyService {
 
     @Override
     public Company getCompanyEntityById(Long id) {
-        Company company = companyRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Company with this is does not exist."));
+        Company company = companyRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Company with this id does not exist."));
         return company;
     }
 }
