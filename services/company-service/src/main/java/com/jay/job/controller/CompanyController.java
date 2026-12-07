@@ -4,6 +4,7 @@ package com.jay.job.controller;
 import com.jay.job.domain.CompanyStatus;
 import com.jay.job.domain.CompanyType;
 import com.jay.job.domain.IndustryType;
+import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.request.CompanyRequest;
 import com.jay.job.dto.response.CompanyResponse;
 import com.jay.job.service.CompanyService;
@@ -65,6 +66,27 @@ public class CompanyController {
             @RequestBody @Valid CompanyRequest companyRequest
     ) {
         CompanyResponse company = companyService.updateCompany(companyId, ownerId, companyRequest);
+
+        return ResponseEntity.ok(company);
+    }
+
+    @PatchMapping("/{companyId}/verify")
+    public ResponseEntity<CompanyResponse> verifyCompany(@PathVariable Long companyId) {
+        CompanyResponse company = companyService.verifyCompany(companyId);
+
+        return ResponseEntity.ok(company);
+    }
+
+    @DeleteMapping("/{companyId}")
+    public ResponseEntity<ApiResponse> deleteCompany(@PathVariable Long companyId, @RequestHeader("X-User-Id") Long ownerId) {
+         companyService.deleteCompany(companyId, ownerId);
+
+        return ResponseEntity.ok(new ApiResponse("Company deleted successfully", true));
+    }
+
+    @PatchMapping("/{companyId}/deactivate")
+    public ResponseEntity<CompanyResponse> deactivateCompany(@PathVariable Long companyId) {
+        CompanyResponse company = companyService.deactivateCompany(companyId);
 
         return ResponseEntity.ok(company);
     }
