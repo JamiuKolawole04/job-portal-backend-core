@@ -14,6 +14,7 @@ import com.jay.job.service.CompanyService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class CompanyServiceImpl implements CompanyService {
     private final CompanyRepository companyRepository;
 
@@ -75,7 +77,7 @@ public class CompanyServiceImpl implements CompanyService {
 
         return socialLinks.stream()
                 .map(link -> SocialLink.builder()
-                        .socialPlatform(link.getSocialPlatform())
+                        .platform(link.getPlatform())
                         .url(link.getUrl())
                         .build())
                 .collect(Collectors.toList());
@@ -99,12 +101,14 @@ public class CompanyServiceImpl implements CompanyService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public CompanyResponse getCompanyById(Long id) {
-         Company company = companyRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Company with this is does not exist."));
+         Company company = companyRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Company with this id does not exist."));
         return CompanyMapper.toResponse(company);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public CompanyResponse getMyCompany(Long ownerId) {
        Company company = companyRepository.findByOwnerId(ownerId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Company does not exist"));
 
@@ -112,6 +116,7 @@ public class CompanyServiceImpl implements CompanyService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<CompanyResponse> getAllCompanies(CompanyType companyType, IndustryType industryType, CompanyStatus companyStatus) {
 
         return companyRepository.findByFilters(companyType, industryType, companyStatus).stream().map(CompanyMapper::toResponse).collect(Collectors.toList());

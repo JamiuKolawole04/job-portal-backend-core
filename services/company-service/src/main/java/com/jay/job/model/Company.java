@@ -57,6 +57,7 @@ public class Company {
     @Enumerated(EnumType.STRING)
     private IndustryType industryType;
 
+    @Builder.Default
     private  Boolean isVerified = false;
 
     @Enumerated(EnumType.STRING)
@@ -69,6 +70,7 @@ public class Company {
     private Long ownerId;
 
     @ElementCollection
+    @Builder.Default
     private List<SocialLink> socialLinks = new ArrayList<>();
 
     private Boolean active = true;
@@ -80,4 +82,7 @@ public class Company {
     @Column(nullable = false)
     @UpdateTimestamp
     private LocalDateTime updatedAt;
+
+    @Column(nullable = true)
+    private LocalDateTime verifiedAt;
 }

@@ -27,7 +27,7 @@ public class CompanyResponse {
     private CompanyType companyType;
     private IndustryType industryType;
     private CompanyStatus status;
-    private Boolean verified;
+    private Boolean isVerified;
     private Boolean active;
 
     private Long ownerId;

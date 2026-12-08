@@ -5,6 +5,6 @@ import lombok.Data;
 
 @Data
 public class SocialLinkResponse {
-    private SocialPlatform socialPlatform;
+    private SocialPlatform platform;
     private String url;
 }

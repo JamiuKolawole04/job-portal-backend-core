@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 public class CompanyMapper {
     public static SocialLinkResponse toSocialLinkResponse(SocialLink socialLink) {
         SocialLinkResponse socialLinkResponse = new SocialLinkResponse();
-        socialLinkResponse.setSocialPlatform(socialLink.getSocialPlatform());
+        socialLinkResponse.setPlatform(socialLink.getPlatform());
         socialLinkResponse.setUrl(socialLink.getUrl());
 
         return socialLinkResponse;
@@ -40,12 +40,14 @@ public class CompanyMapper {
         companyResponse.setCompanySize(company.getCompanySize());
         companyResponse.setCompanyType(company.getCompanyType());
         companyResponse.setIndustryType(company.getIndustryType());
+        companyResponse.setIsVerified(company.getIsVerified());
         companyResponse.setStatus(company.getStatus());
         companyResponse.setActive(company.getActive());
         companyResponse.setOwnerId(company.getOwnerId());
         companyResponse.setSocialLinks(socialLinks);
         companyResponse.setCreatedAt(company.getCreatedAt());
         companyResponse.setUpdatedAt(company.getUpdatedAt());
+        companyResponse.setVerifiedAt(company.getVerifiedAt());
 
         return companyResponse;
     }

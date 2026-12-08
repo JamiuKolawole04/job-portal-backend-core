@@ -1,6 +1,5 @@
 package com.jay.job.controller;
 
-
 import com.jay.job.domain.CompanyStatus;
 import com.jay.job.domain.CompanyType;
 import com.jay.job.domain.IndustryType;
