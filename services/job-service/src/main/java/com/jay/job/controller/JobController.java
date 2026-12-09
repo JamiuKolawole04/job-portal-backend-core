@@ -1,5 +1,6 @@
 package com.jay.job.controller;
 
+import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.request.JobRequest;
 import com.jay.job.dto.response.JobResponse;
 import com.jay.job.payload.JobSearchRequest;
@@ -67,6 +68,15 @@ public class JobController {
             @PathVariable Long jobId,
             @RequestHeader("X-User-Id") Long employerId) {
         return ResponseEntity.ok(jobService.closeJob(jobId, employerId));
+    }
+
+    @DeleteMapping("/{jobId}")
+    public ResponseEntity<ApiResponse> deleteJob(
+            @PathVariable Long jobId,
+            @RequestHeader("X-User-Id") Long employerId) {
+        jobService.deleteJob(jobId, employerId);
+
+        return ResponseEntity.ok(new ApiResponse("Job deleted successfully.", true));
     }
 
 }
