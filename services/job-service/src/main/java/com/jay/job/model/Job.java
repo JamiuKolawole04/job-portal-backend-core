@@ -46,6 +46,9 @@ public class Job {
     @Column(nullable = false)
     private Long companyId;
 
+    @Column(nullable = false)
+    private Long employerId;
+
 //    private JobCategory category;
 
 //    private Set<JobSkill> skills;
@@ -53,7 +56,7 @@ public class Job {
 //    private Set<JobTag> tags;
 
     @Embedded
-    private JobLocation jobLocation;
+    private JobLocation location;
 
     @Embedded
     private SalaryRange salaryRange;

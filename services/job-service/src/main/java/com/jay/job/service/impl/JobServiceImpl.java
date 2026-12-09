@@ -1,50 +1,145 @@
 package com.jay.job.service.impl;
 
+import com.jay.job.domain.JobStatus;
 import com.jay.job.dto.request.JobRequest;
+import com.jay.job.dto.response.CompanyResponse;
 import com.jay.job.dto.response.JobResponse;
+import com.jay.job.mapper.JobMapper;
+import com.jay.job.model.Job;
+import com.jay.job.model.embeddable.JobLocation;
+import com.jay.job.model.embeddable.SalaryRange;
 import com.jay.job.payload.JobSearchRequest;
+import com.jay.job.repository.JobRepository;
+import com.jay.job.repository.JobSpecification;
 import com.jay.job.service.JobService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 @Service
 public class JobServiceImpl implements JobService {
+    private final JobRepository jobRepository;
+
     @Override
     public JobResponse createJob(Long employerId, JobRequest request) {
-        return null;
+        Job job = Job
+                .builder()
+                .title(request.getTitle())
+                .description(request.getDescription())
+                .requirements(request.getRequirements())
+                .responsibilities(request.getResponsibilities())
+                .benefits(request.getBenefits())
+//                .companyId(companyId)
+                .employerId(employerId)
+                .location(buildLocation(request))
+                .salaryRange(buildSalaryRange(request))
+                .type(request.getJobType())
+                .workMode(request.getWorkMode())
+                .experienceLevel(request.getExperienceLevel())
+                .openings(request.getOpenings() != null ? request.getOpenings() : 1)
+                .applicationDeadline(request.getApplicationDeadline())
+                .expiresAt(request.getExpiresAt())
+                .build();
+
+        Job savedJob = jobRepository.save(job);
+
+        return convertToResponse(savedJob);
+    }
+
+    private SalaryRange buildSalaryRange(JobRequest request) {
+        return SalaryRange
+                .builder()
+                .minimumSalary(request.getMinimumSalary())
+                .maximumSalary(request.getMaximumSalary())
+                .build();
+    }
+
+    private JobLocation buildLocation(JobRequest request) {
+        return JobLocation
+                .builder()
+                .address(request.getAddress())
+                .city(request.getCity())
+                .state(request.getState())
+                .country(request.getCountry())
+                .zipCode(request.getZipCode())
+                .build();
+    }
+
+    private JobResponse convertToResponse(Job savedJob) {
+        CompanyResponse companyResponse = new CompanyResponse();
+
+        companyResponse.setId(savedJob.getCompanyId());
+
+        return JobMapper.toResponse(savedJob, companyResponse);
     }
 
     @Override
     public JobResponse getJobById(Long id) {
-        return null;
+        Job job = jobRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Job not found"));
+
+        return convertToResponse(job);
     }
 
     @Override
     public List<JobResponse> getJobs(JobSearchRequest request) {
-        return List.of();
+        List<Job> jobs = jobRepository.findAll(JobSpecification.build(request));
+
+        return jobs.stream().map(this::convertToResponse).collect(Collectors.toList());
+
     }
 
     @Override
     public List<JobResponse> getJobsByCompany(Long companyId) {
-        return List.of();
+        List<Job> jobs = jobRepository.findByCompanyId(companyId);
+
+        return jobs.stream().map(this::convertToResponse).collect(Collectors.toList());
+
     }
 
     @Override
     public JobResponse updateJob(Long jobId, Long employerId, JobRequest request) {
+
         return null;
     }
 
     @Override
     public JobResponse publishJob(Long jobId, Long employerId) {
-        return null;
+
+        Job job = jobRepository.findById(jobId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Job not found."));
+
+        assertEmployer(job, employerId);
+        if (job.getStatus() == JobStatus.CLOSED || job.getStatus() == JobStatus.EXPIRED) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Job expired");
+        }
+        job.setStatus(JobStatus.OPEN);
+        job.setPublishedAt(LocalDateTime.now());
+        job.setActive(true);
+
+        return convertToResponse(jobRepository.save(job));
+    }
+
+    private void assertEmployer(Job job, Long employerId) {
+        if (!job.getEmployerId().equals(employerId)) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "You are not the employer who posted this job");
+        }
     }
 
     @Override
     public JobResponse closeJob(Long jobId, Long employerId) {
-        return null;
+        Job job = jobRepository.findById(jobId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Job not found."));
+        assertEmployer(job, employerId);
+
+        job.setStatus(JobStatus.CLOSED);
+        job.setClosedAt(LocalDateTime.now());
+        job.setActive(false);
+
+        return convertToResponse(jobRepository.save(job));
     }
 
     @Override

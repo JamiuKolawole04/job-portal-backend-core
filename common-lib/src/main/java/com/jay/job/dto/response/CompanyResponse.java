@@ -4,6 +4,7 @@ import com.jay.job.domain.CompanySize;
 import com.jay.job.domain.CompanyStatus;
 import com.jay.job.domain.CompanyType;
 import com.jay.job.domain.IndustryType;
+import lombok.Builder;
 import lombok.Data;
 
 import java.time.LocalDateTime;

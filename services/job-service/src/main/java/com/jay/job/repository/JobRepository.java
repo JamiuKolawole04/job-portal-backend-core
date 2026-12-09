@@ -2,6 +2,11 @@ package com.jay.job.repository;
 
 import com.jay.job.model.Job;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface JobRepository extends JpaRepository<Job, Long> {
+import java.util.List;
+
+public interface JobRepository extends JpaRepository<Job, Long>, JpaSpecificationExecutor<Job> {
+    List<Job> findByCompanyId(Long companyId);
+
 }
