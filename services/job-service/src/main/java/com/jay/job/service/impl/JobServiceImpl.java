@@ -104,8 +104,29 @@ public class JobServiceImpl implements JobService {
 
     @Override
     public JobResponse updateJob(Long jobId, Long employerId, JobRequest request) {
+        Job job = jobRepository.findById(jobId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Job not found"));
 
-        return null;
+        assertEmployer(job, employerId);
+
+        job.setTitle(request.getTitle());
+        job.setDescription(request.getDescription());
+        job.setRequirements(request.getRequirements());
+        job.setResponsibilities(request.getResponsibilities());
+        job.setBenefits(request.getBenefits());
+        // todo: category not implemented yet
+        // job.setCategory(category);
+        // job.setSkills(skills);
+        // job.setTags(tags);
+        job.setLocation(buildLocation(request));
+        job.setSalaryRange(buildSalaryRange(request));
+        job.setType(request.getJobType());
+        job.setWorkMode(request.getWorkMode());
+        job.setExperienceLevel(request.getExperienceLevel());
+        job.setOpenings(request.getOpenings() != null ? request.getOpenings() : job.getOpenings());
+        job.setApplicationDeadline(request.getApplicationDeadline());
+        job.setExpiresAt(request.getExpiresAt());
+
+        return convertToResponse(jobRepository.save(job));
     }
 
     @Override
@@ -143,12 +164,15 @@ public class JobServiceImpl implements JobService {
     }
 
     @Override
-    public JobResponse deleteJob(Long jobId, Long employerId) {
-        return null;
+    public void deleteJob(Long jobId, Long employerId) {
+        Job job = jobRepository.findById(jobId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Job not found."));
+        assertEmployer(job, employerId);
+
+        jobRepository.delete(job);
     }
 
     @Override
     public List<JobResponse> getAllJobsAdmin() {
-        return List.of();
+        return jobRepository.findAll().stream().map(this::convertToResponse).collect(Collectors.toList());
     }
 }

@@ -1,0 +1,29 @@
+package com.jay.job.controller;
+
+import com.jay.job.dto.request.JobRequest;
+import com.jay.job.dto.response.JobResponse;
+import com.jay.job.service.JobService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RequiredArgsConstructor
+@RestController
+@RequestMapping("/api/jobs")
+public class JobController {
+
+    private final JobService jobService;
+
+    public ResponseEntity<JobResponse> createJob(
+            @RequestHeader("X-User-Id") Long employerId,
+            @RequestBody @Valid JobRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(jobService.createJob(employerId, request));
+    }
+
+    @GetMapping("/{jobId}")
+    public ResponseEntity<JobResponse> getJobById(@PathVariable Long jobId) {
+        return ResponseEntity.ok(jobService.getJobById(jobId));
+    }
+}

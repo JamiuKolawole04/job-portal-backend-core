@@ -27,7 +27,7 @@ public class JobMapper {
 
         // Company
         response.setCompany(company);
-        response.setEmployerId(job.getCompanyId());
+        response.setEmployerId(job.getEmployerId());
 
         // Location
         JobLocation location = job.getLocation();

@@ -22,7 +22,7 @@ public interface JobService {
 
     JobResponse closeJob(Long jobId, Long employerId);
 
-    JobResponse deleteJob(Long jobId, Long employerId);
+    void deleteJob(Long jobId, Long employerId);
 
     List<JobResponse> getAllJobsAdmin();
 }
