@@ -55,4 +55,18 @@ public class JobController {
         return ResponseEntity.ok(jobService.updateJob(jobId, employerId, request));
     }
 
+    @PatchMapping("/{jobId}/publish")
+    public ResponseEntity<JobResponse> publishJob(
+            @PathVariable Long jobId,
+            @RequestHeader("X-User-Id") Long employerId) {
+        return ResponseEntity.ok(jobService.publishJob(jobId, employerId));
+    }
+
+    @PatchMapping("/{jobId}/close")
+    public ResponseEntity<JobResponse> closeJob(
+            @PathVariable Long jobId,
+            @RequestHeader("X-User-Id") Long employerId) {
+        return ResponseEntity.ok(jobService.closeJob(jobId, employerId));
+    }
+
 }
