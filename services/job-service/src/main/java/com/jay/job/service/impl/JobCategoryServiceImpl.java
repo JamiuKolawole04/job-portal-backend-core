@@ -45,23 +45,47 @@ public class JobCategoryServiceImpl implements JobCategoryService {
 
     @Override
     public List<JobCategoryResponse> getAllJobCategories() {
-        return jobCategoryRepository.findAll().stream()
+        return jobCategoryRepository.findByActiveTrue().stream()
                 .map(c-> JobCategoryMapper.toJobCategoryResponse(c, false))
                 .collect(Collectors.toList());
     }
 
     @Override
     public JobCategoryResponse getJobCategoryById(Long jobCategoryId) {
-        return null;
+        JobCategory jobCategory = getJobCategoryEntityById(jobCategoryId);
+        return JobCategoryMapper.toJobCategoryResponse(jobCategory, true);
     }
 
     @Override
     public JobCategoryResponse updateJobCategory(Long jobCategoryId, JobCategoryRequest request) {
-        return null;
+        JobCategory jobCategory = getJobCategoryEntityById(jobCategoryId);
+
+        if (!jobCategory.getName().equals(request.getName()) && jobCategoryRepository.existsByName(request.getName())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Job category name already exists. Choose a different name");
+        }
+
+        JobCategory parent = null;
+        if (request.getParentId() != null) {
+            if (request.getParentId().equals(jobCategoryId)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A job category cannot be its own parent");
+            }
+            parent = getJobCategoryEntityById(request.getParentId());
+        }
+
+        jobCategory.setName(request.getName());
+        jobCategory.setDescription(request.getDescription());
+        jobCategory.setIconUrl(request.getIconUrl());
+        jobCategory.setParent(parent);
+
+        JobCategory updatedJobCategory = jobCategoryRepository.save(jobCategory);
+        return JobCategoryMapper.toJobCategoryResponse(updatedJobCategory, true);
     }
 
     @Override
     public void deleteJobCategory(Long jobCategoryId) {
+        JobCategory jobCategory = getJobCategoryEntityById(jobCategoryId);
+        jobCategory.setActive(false);
+        jobCategoryRepository.save(jobCategory);
 
     }
 

@@ -1,6 +1,7 @@
 package com.jay.job.controller;
 
 
+import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.response.JobCategoryResponse;
 import com.jay.job.payload.JobCategoryRequest;
 import com.jay.job.repository.JobCategoryRepository;
@@ -9,10 +10,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,5 +27,23 @@ public class JobCategoryController {
 
     public ResponseEntity<List<JobCategoryResponse>> getAllJobCategories() {
         return ResponseEntity.ok(jobCategoryService.getAllJobCategories());
+    }
+
+    @GetMapping("/{jobCategoryId}")
+    public ResponseEntity<JobCategoryResponse> getJobCategoryById(@PathVariable Long jobCategoryId) {
+        return ResponseEntity.ok(jobCategoryService.getJobCategoryById(jobCategoryId));
+    }
+
+    @PutMapping("/{jobCategoryId}")
+    public ResponseEntity<JobCategoryResponse> updateJobCategory(
+            @PathVariable Long jobCategoryId,
+            @RequestBody JobCategoryRequest request
+            ) {
+        return ResponseEntity.ok(jobCategoryService.updateJobCategory(jobCategoryId, request));
+    }
+
+    @DeleteMapping("/jobCategoryId")
+    public ResponseEntity<ApiResponse> deleteJobCategory(@PathVariable Long jobCategoryId) {
+        return ResponseEntity.ok(new ApiResponse("Job category deleted successfully", true));
     }
 }
