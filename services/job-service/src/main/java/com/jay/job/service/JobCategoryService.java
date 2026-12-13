@@ -17,5 +17,5 @@ public interface JobCategoryService {
 
     void deleteJobCategory(Long jobCategoryId);
 
-    JobCategory getJobCategoryByEntityId(Long jobCategoryId);
+    JobCategory getJobCategoryEntityById(Long jobCategoryId);
 }
