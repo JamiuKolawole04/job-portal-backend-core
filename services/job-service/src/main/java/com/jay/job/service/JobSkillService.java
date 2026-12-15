@@ -16,7 +16,7 @@ public interface JobSkillService {
 
     JobSkillResponse updateSkill(Long id, JobSkillRequest request);
 
-    JobSkillResponse deleteSkill(Long id);
+    void deleteSkill(Long id);
 
     Set<JobSkill> getSkillsById(Set<Long> ids);
 }
