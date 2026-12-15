@@ -4,7 +4,6 @@ package com.jay.job.controller;
 import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.response.JobCategoryResponse;
 import com.jay.job.payload.JobCategoryRequest;
-import com.jay.job.repository.JobCategoryRepository;
 import com.jay.job.service.JobCategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
