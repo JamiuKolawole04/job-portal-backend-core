@@ -1,26 +1,49 @@
 package com.jay.job.service.impl;
 
 import com.jay.job.dto.response.JobTagResponse;
+import com.jay.job.mapper.JobTagMapper;
 import com.jay.job.model.JobTag;
 import com.jay.job.payload.JobTagRequest;
+import com.jay.job.repository.JobTagRepository;
 import com.jay.job.service.JobTagService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
+@RequiredArgsConstructor
+@Service
 public class JobTagServiceImpl implements JobTagService {
+    private JobTagRepository jobTagRepository;
     @Override
     public JobTagResponse createTag(JobTagRequest request) {
-        return null;
+        if (jobTagRepository.existsByName(request.getName())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Tag name already exists");
+        }
+
+        String slug = generateUniqueSlug(request.getName());
+
+        JobTag jobTag = new JobTag();
+        jobTag.setName(request.getName());
+        jobTag.setSlug(slug);
+
+        JobTag savedTag = jobTagRepository.save(jobTag);
+
+        return JobTagMapper.toJobTagResponse(savedTag);
     }
 
     @Override
     public JobTagResponse getById(Long id) {
-        return null;
+        JobTag jobTag = getTagByEntityId(id);
+        return JobTagMapper.toJobTagResponse(jobTag);
     }
 
     @Override
     public List<JobTagResponse> getAllTags() {
-        return List.of();
+        return jobTagRepository.findAll().stream().map(JobTagMapper::toJobTagResponse).collect(Collectors.toList());
     }
 
     @Override
@@ -35,6 +58,23 @@ public class JobTagServiceImpl implements JobTagService {
 
     @Override
     public JobTag getTagByEntityId(Long id) {
-        return null;
+        return jobTagRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tag not found"));
+    }
+
+    private String generateUniqueSlug(String name) {
+        String base = name.toLowerCase()
+                .replaceAll("[^a-z0-9\\s-]", "")
+                .trim()
+                .replaceAll("[\\s-]", "-");
+
+        if (!jobTagRepository.existsBySlug(base)) {
+            return base;
+        }
+
+        int counter = 1;
+        while (jobTagRepository.existsBySlug(base + "-" + counter)) {
+            counter++;
+        }
+        return base + "-" + counter;
     }
 }
