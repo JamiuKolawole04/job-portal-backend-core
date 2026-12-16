@@ -1,5 +1,6 @@
 package com.jay.job.controller;
 
+import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.response.JobSkillResponse;
 import com.jay.job.payload.JobSkillRequest;
 import com.jay.job.service.JobSkillService;
@@ -41,5 +42,12 @@ public class JobSkillController {
         JobSkillResponse updatedJobSkill = jobSkillService.updateSkill(id, request);
 
         return ResponseEntity.ok(updatedJobSkill);
+    }
+
+    @DeleteMapping("/{id}")
+    public  ResponseEntity<ApiResponse> deleteSkill(@PathVariable Long id) {
+        jobSkillService.deleteSkill(id);
+
+        return ResponseEntity.ok(new ApiResponse("Job skill deleted successfully", true));
     }
 }
