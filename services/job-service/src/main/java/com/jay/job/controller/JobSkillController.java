@@ -26,4 +26,20 @@ public class JobSkillController {
     public ResponseEntity<List<JobSkillResponse>> getAllSkills() {
         return ResponseEntity.ok(jobSkillService.getAllSkills());
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<JobSkillResponse> getSkillById(@PathVariable Long id)   {
+        JobSkillResponse jobSkill = jobSkillService.getSkillById(id);
+
+        return  ResponseEntity.ok(jobSkill);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<JobSkillResponse> updateSkill(@PathVariable Long id,
+                                                        @RequestBody JobSkillRequest request
+                                                        ) {
+        JobSkillResponse updatedJobSkill = jobSkillService.updateSkill(id, request);
+
+        return ResponseEntity.ok(updatedJobSkill);
+    }
 }
