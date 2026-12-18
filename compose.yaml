@@ -46,7 +46,24 @@ services:
     volumes:
       - pg19_job_data:/var/lib/postgresql
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres -d job_portal_company" ]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d job_portal_job" ]
+      timeout: 10s
+      retries: 5
+
+  resume_db:
+    image: postgres:19-alpine
+    container_name: job-portal-resume
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: job_portal_resume
+    ports:
+      - "5435:5432"
+    volumes:
+      - pg19_resume_data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d job_portal_resume" ]
       timeout: 10s
       retries: 5
 
@@ -54,3 +71,4 @@ volumes:
   pg19_user_data:
   pg19_company_data:
   pg19_job_data:
+  pg19_resume_data:
