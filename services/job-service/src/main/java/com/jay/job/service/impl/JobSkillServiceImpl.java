@@ -74,7 +74,7 @@ public class JobSkillServiceImpl implements JobSkillService {
     }
 
     @Override
-    public Set<JobSkill> getSkillsById(Set<Long> ids) {
+    public Set<JobSkill> getSkillsByIds(Set<Long> ids) {
         Set<JobSkill> skills = new HashSet<>(jobSkillRepository.findAllById(ids));
         return skills;
     }

@@ -12,9 +12,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RequestMapping
 @RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/job-tags")
+
 public class JobTagController {
     private final JobTagService jobTagService;
 

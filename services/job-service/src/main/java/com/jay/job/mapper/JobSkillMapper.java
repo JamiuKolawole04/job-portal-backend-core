@@ -8,8 +8,8 @@ public class JobSkillMapper {
         JobSkillResponse jobSkillResponse = new JobSkillResponse();
         jobSkillResponse.setId(jobSkill.getId());
         jobSkillResponse.setName(jobSkill.getName());
-        jobSkill.setSlug(jobSkill.getSlug());
-        jobSkill.setActive(jobSkill.getActive());
+        jobSkillResponse.setSlug(jobSkill.getSlug());
+        jobSkillResponse.setActive(jobSkill.getActive());
 
         return jobSkillResponse;
     }

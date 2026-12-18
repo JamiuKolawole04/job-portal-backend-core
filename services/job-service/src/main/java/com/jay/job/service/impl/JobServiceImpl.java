@@ -49,6 +49,8 @@ public class JobServiceImpl implements JobService {
                 jobTagService.getTagsByIds(request.getTagIds())
                 : Collections.emptySet();
 
+        Long companyId = 10L;
+
         Job job = Job
                 .builder()
                 .title(request.getTitle())
@@ -56,7 +58,7 @@ public class JobServiceImpl implements JobService {
                 .requirements(request.getRequirements())
                 .responsibilities(request.getResponsibilities())
                 .benefits(request.getBenefits())
-//               .companyId(companyId)
+               .companyId(companyId)
                 .employerId(employerId)
                 .category(jobCategory)
                 .skills(skills)

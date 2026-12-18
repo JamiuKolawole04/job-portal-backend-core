@@ -14,7 +14,7 @@ public class JobCategoryMapper {
     public static JobCategoryResponse toJobCategoryResponse(JobCategory category, boolean includeChildren) {
         List<JobCategoryResponse> subCategories = null;
 
-        if (includeChildren) {
+        if (includeChildren && category.getSubCategories() != null || !category.getSubCategories().isEmpty()) {
             subCategories = category.getSubCategories()
                     .stream()
                     .map(sub -> toJobCategoryResponse(sub, false))

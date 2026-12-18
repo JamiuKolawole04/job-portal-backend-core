@@ -24,6 +24,7 @@ public class JobCategoryController {
         return ResponseEntity.status(HttpStatus.CREATED).body(jobCategoryService.createJobCategory(request));
     }
 
+    @GetMapping
     public ResponseEntity<List<JobCategoryResponse>> getAllJobCategories() {
         return ResponseEntity.ok(jobCategoryService.getAllJobCategories());
     }
@@ -41,8 +42,9 @@ public class JobCategoryController {
         return ResponseEntity.ok(jobCategoryService.updateJobCategory(jobCategoryId, request));
     }
 
-    @DeleteMapping("/jobCategoryId")
+    @DeleteMapping("/{jobCategoryId}")
     public ResponseEntity<ApiResponse> deleteJobCategory(@PathVariable Long jobCategoryId) {
+        jobCategoryService.deleteJobCategory(jobCategoryId);
         return ResponseEntity.ok(new ApiResponse("Job category deleted successfully", true));
     }
 }

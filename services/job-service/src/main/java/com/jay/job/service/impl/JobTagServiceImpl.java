@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 @Service
 public class JobTagServiceImpl implements JobTagService {
-    private JobTagRepository jobTagRepository;
+    private final JobTagRepository jobTagRepository;
     @Override
     public JobTagResponse createTag(JobTagRequest request) {
         if (jobTagRepository.existsByName(request.getName())) {
@@ -53,10 +53,13 @@ public class JobTagServiceImpl implements JobTagService {
         JobTag jobTag = getTagByEntityId(id);
 
         if (!jobTag.getName().equals(request.getName())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Tag name already exists");
+            if (jobTagRepository.existsByName(request.getName())) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Tag name already exists");
+            }
+            jobTag.setName(request.getName());
+            jobTag.setSlug(generateUniqueSlug(request.getName()));
         }
 
-        jobTag.setName(request.getName());
         JobTag updatedTag = jobTagRepository.save(jobTag);
 
         return JobTagMapper.toJobTagResponse(updatedTag);

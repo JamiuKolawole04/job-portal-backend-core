@@ -20,6 +20,7 @@ public class JobController {
 
     private final JobService jobService;
 
+    @PostMapping
     public ResponseEntity<JobResponse> createJob(
             @RequestHeader("X-User-Id") Long employerId,
             @RequestBody @Valid JobRequest request) {
@@ -31,6 +32,7 @@ public class JobController {
         return ResponseEntity.ok(jobService.getJobById(jobId));
     }
 
+    @GetMapping
     public ResponseEntity<List<JobResponse>> getJobs(
             @ModelAttribute JobSearchRequest request
             ) {
