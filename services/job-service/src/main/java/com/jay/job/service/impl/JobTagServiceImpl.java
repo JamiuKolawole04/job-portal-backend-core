@@ -65,6 +65,8 @@ public class JobTagServiceImpl implements JobTagService {
     public void deleteTag(Long id) {
         JobTag jobTag = getTagByEntityId(id);
 
+        jobTagRepository.delete(jobTag);
+
 
     }
 

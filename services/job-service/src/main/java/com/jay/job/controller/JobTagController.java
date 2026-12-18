@@ -1,5 +1,6 @@
 package com.jay.job.controller;
 
+import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.response.JobTagResponse;
 import com.jay.job.payload.JobTagRequest;
 import com.jay.job.service.JobTagService;
@@ -37,5 +38,12 @@ public class JobTagController {
     @PatchMapping("/{id}")
     public ResponseEntity<JobTagResponse> updateTag(@PathVariable Long id, @RequestBody @Valid JobTagRequest request) {
         return ResponseEntity.ok(jobTagService.updateTag(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse> deleteTag(@PathVariable Long id) {
+        jobTagService.deleteTag(id);
+
+        return ResponseEntity.ok(new ApiResponse("Tag deleted successfully", true));
     }
 }
