@@ -48,11 +48,23 @@ public class JobTagServiceImpl implements JobTagService {
 
     @Override
     public JobTagResponse updateTag(Long id, JobTagRequest request) {
-        return null;
+        JobTag jobTag = getTagByEntityId(id);
+
+        if (!jobTag.getName().equals(request.getName())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Tag name already exists");
+        }
+
+        jobTag.setName(request.getName());
+        JobTag updatedTag = jobTagRepository.save(jobTag);
+
+        return JobTagMapper.toJobTagResponse(updatedTag);
+
     }
 
     @Override
     public void deleteTag(Long id) {
+        JobTag jobTag = getTagByEntityId(id);
+
 
     }
 

@@ -29,7 +29,13 @@ public class JobTagController {
         return ResponseEntity.ok(jobTagResponse);
     }
 
+    @GetMapping
     public ResponseEntity<List<JobTagResponse>> getAllTags() {
         return ResponseEntity.ok(jobTagService.getAllTags());
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<JobTagResponse> updateTag(@PathVariable Long id, @RequestBody @Valid JobTagRequest request) {
+        return ResponseEntity.ok(jobTagService.updateTag(id, request));
     }
 }
