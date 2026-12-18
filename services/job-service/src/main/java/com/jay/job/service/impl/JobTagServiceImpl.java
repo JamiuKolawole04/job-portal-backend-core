@@ -11,7 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
@@ -73,6 +75,12 @@ public class JobTagServiceImpl implements JobTagService {
     @Override
     public JobTag getTagByEntityId(Long id) {
         return jobTagRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tag not found"));
+    }
+
+    @Override
+    public Set<JobTag> getTagsByIds(Set<Long> ids) {
+        List<JobTag> tags = jobTagRepository.findAllById(ids);
+        return new HashSet<>(tags);
     }
 
     private String generateUniqueSlug(String name) {

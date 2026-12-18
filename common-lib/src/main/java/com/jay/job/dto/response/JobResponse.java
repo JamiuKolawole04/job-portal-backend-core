@@ -9,6 +9,7 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Data
 public class JobResponse {
@@ -22,9 +23,9 @@ public class JobResponse {
     private CompanyResponse company;
     private Long employerId;
 
-    // private JobCategoryResponse category;
-    // private Set<JobSkillResponse> skills;
-    // private Set<JobTagResponse> tags;
+     private JobCategoryResponse category;
+     private Set<JobSkillResponse> skills;
+     private Set<JobTagResponse> tags;
 
     // Location
     private String address;

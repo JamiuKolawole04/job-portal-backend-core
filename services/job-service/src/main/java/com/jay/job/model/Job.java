@@ -14,6 +14,7 @@ import com.jay.job.model.embeddable.SalaryRange;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Builder
 @NoArgsConstructor
@@ -49,11 +50,14 @@ public class Job {
     @Column(nullable = false)
     private Long employerId;
 
-//    private JobCategory category;
+    @ManyToOne
+    private JobCategory category;
 
-//    private Set<JobSkill> skills;
+    @ManyToMany
+    private Set<JobSkill> skills;
 
-//    private Set<JobTag> tags;
+    @ManyToMany
+    private Set<JobTag> tags;
 
     @Embedded
     private JobLocation location;
