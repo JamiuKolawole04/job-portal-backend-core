@@ -14,7 +14,7 @@ public class ResumeResponse {
     private ResumeTemplate template;
     private ResumeVisibility visibility;
     private Boolean isDefault;
-    private PersonalInfo personalInfo;
+    private PersonalInfoResponse personalInfo;
     private String summary;
     private Integer completionScore;
     private LocalDateTime createdAt;

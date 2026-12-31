@@ -1,6 +1,6 @@
 package com.jay.job.service;
 
-import com.jay.job.dto.response.PersonalInfo;
+import com.jay.job.dto.response.PersonalInfoResponse;
 import com.jay.job.dto.response.ResumeResponse;
 import com.jay.job.model.Resume;
 import com.jay.job.payload.CreateResumeRequest;
@@ -15,7 +15,7 @@ public interface ResumeService {
 
     List<ResumeResponse> getMyResumes(Long candidateId);
 
-    ResumeResponse updatePersonalInfo(Long resumeId, Long candidateId, PersonalInfo req);
+    ResumeResponse updatePersonalInfo(Long resumeId, Long candidateId, PersonalInfoResponse req);
 
     ResumeResponse updateSummary(Long resumeId, Long candidateId, String summary);
 
