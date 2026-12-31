@@ -3,6 +3,7 @@ package com.jay.job.service.impl;
 import com.jay.job.dto.response.PersonalInfoResponse;
 import com.jay.job.dto.response.ResumeResponse;
 import com.jay.job.mapper.ResumeMapper;
+import com.jay.job.model.PersonalInfo;
 import com.jay.job.model.Resume;
 import com.jay.job.payload.CreateResumeRequest;
 import com.jay.job.repository.ResumeRepository;
@@ -53,17 +54,50 @@ public class ResumeServiceImpl implements ResumeService {
 
     @Override
     public List<ResumeResponse> getMyResumes(Long candidateId) {
-        return List.of();
+
+        return resumeRepository.findByCandidateId(candidateId).stream().map(this::buildFullResponse).toList();
     }
 
     @Override
     public ResumeResponse updatePersonalInfo(Long resumeId, Long candidateId, PersonalInfoResponse req) {
-        return null;
+        Resume resume = getResumeEntity(resumeId);
+
+        assertOwner(resume, candidateId);
+
+        PersonalInfo info = resume.getPersonalInfo();
+        if (info == null) info = new PersonalInfo();
+
+        if (req.getFirstName() != null)
+            info.setFirstName(req.getFirstName());
+        if (req.getLastName() != null)
+            info.setLastName(req.getLastName());
+        if (req.getHeadline() != null) info.setHeadline(req.getHeadline());
+        if (req.getEmail() != null) info.setEmail(req.getEmail());
+        if (req.getPhone() != null) info.setPhone(req.getPhone());
+        if (req.getCity() != null) info.setCity(req.getCity());
+        if (req.getCountry() != null) info.setCountry(req.getCountry());
+        if (req.getLinkedinUrl() != null) info.setLinkedinUrl(req.getLinkedinUrl());
+        if (req.getGithubUrl() != null) info.setGithubUrl(req.getGithubUrl());
+        if (req.getPortfolioUrl() != null) info.setPortfolioUrl(req.getPortfolioUrl());
+        if (req.getWebsiteUrl() != null) info.setWebsiteUrl(req.getWebsiteUrl());
+
+        resume.setPersonalInfo(info);
+        Resume updated = resumeRepository.save(resume);
+
+        return buildFullResponse(updated);
     }
 
     @Override
     public ResumeResponse updateSummary(Long resumeId, Long candidateId, String summary) {
-        return null;
+        Resume resume = getResumeEntity(resumeId);
+
+        assertOwner(resume, candidateId);
+
+        resume.setSummary(summary);
+
+        Resume updatedResume = resumeRepository.save(resume);
+
+        return buildFullResponse(updatedResume);
     }
 
     @Override

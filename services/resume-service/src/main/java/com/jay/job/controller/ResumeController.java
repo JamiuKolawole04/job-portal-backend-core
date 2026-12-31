@@ -1,5 +1,6 @@
 package com.jay.job.controller;
 
+import com.jay.job.dto.response.PersonalInfoResponse;
 import com.jay.job.dto.response.ResumeResponse;
 import com.jay.job.payload.CreateResumeRequest;
 import com.jay.job.service.ResumeService;
@@ -8,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/resumes")
@@ -28,5 +31,18 @@ public class ResumeController {
             @PathVariable Long resumeId
     ) {
         return ResponseEntity.ok(resumeService.getResumeById(resumeId, candidateId));
+    }
+
+    public ResponseEntity<List<ResumeResponse>> getMyResumes(@RequestHeader("X-User-Id") Long candidateId) {
+        return ResponseEntity.ok(resumeService.getMyResumes(candidateId));
+    }
+
+    @PutMapping("/{resumeId}/personal-info")
+    public ResponseEntity<ResumeResponse> updatePersonalInfo(
+            @PathVariable Long resumeId,
+            @RequestHeader("X-User-Id") Long candidateId,
+            @RequestBody @Valid PersonalInfoResponse request
+    ) {
+        return ResponseEntity.ok(resumeService.updatePersonalInfo(resumeId, candidateId, request));
     }
 }
