@@ -29,7 +29,6 @@ public class ResumeServiceImpl implements ResumeService {
                         existing.setIsDefault(false);
                         resumeRepository.save(existing);
                     });
-            ;
         }
 
         Resume resume = new Resume();
@@ -55,7 +54,7 @@ public class ResumeServiceImpl implements ResumeService {
     @Override
     public List<ResumeResponse> getMyResumes(Long candidateId) {
 
-        return resumeRepository.findByCandidateId(candidateId).stream().map(this::buildFullResponse).toList();
+        return resumeRepository.findByCandidateIdAndIsActiveTrue(candidateId).stream().map(this::buildFullResponse).toList();
     }
 
     @Override
@@ -102,11 +101,29 @@ public class ResumeServiceImpl implements ResumeService {
 
     @Override
     public ResumeResponse setDefaultResume(Long resumeId, Long candidateId) {
-        return null;
+        Resume resume = getResumeEntity(resumeId);
+        assertOwner(resume, candidateId);
+
+        resumeRepository.findByCandidateIdAndIsDefaultTrue(candidateId).ifPresent(existing -> {
+            existing.setIsDefault(false);
+            resumeRepository.save(existing);
+        });
+
+        resume.setIsDefault(true);
+        Resume updatedResume = resumeRepository.save(resume);
+
+        return buildFullResponse(updatedResume);
     }
 
     @Override
     public void deleteResume(Long resumeId, Long candidateId) {
+        Resume resume = getResumeEntity(resumeId);
+        assertOwner(resume, candidateId);
+
+        resume.setIsActive(false);
+        resume.setIsDefault(false);
+
+        resumeRepository.save(resume);
 
     }
 

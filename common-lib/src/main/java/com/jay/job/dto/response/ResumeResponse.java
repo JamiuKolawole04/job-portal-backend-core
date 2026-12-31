@@ -17,6 +17,7 @@ public class ResumeResponse {
     private PersonalInfoResponse personalInfo;
     private String summary;
     private Integer completionScore;
+    private Boolean isActive;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

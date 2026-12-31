@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ResumeRepository extends JpaRepository<Resume, Long> {
-    List<Resume> findByCandidateId(Long candidateId);
+    List<Resume> findByCandidateIdAndIsActiveTrue(Long candidateId);
 
     Optional<Resume> findByCandidateIdAndIsDefaultTrue(Long resumeId);
 }

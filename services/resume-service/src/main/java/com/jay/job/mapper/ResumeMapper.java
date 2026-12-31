@@ -40,6 +40,7 @@ public class ResumeMapper {
         resumeResponse.setPersonalInfo(ResumeMapper.toPersonalInfoResponse(resume.getPersonalInfo()));
         resumeResponse.setSummary(resume.getSummary());
         resumeResponse.setCompletionScore(resume.getCompletionScore());
+        resumeResponse.setIsActive(resume.getIsActive());
         resumeResponse.setCreatedAt(resume.getCreatedAt());
         resumeResponse.setUpdatedAt(resume.getUpdatedAt());
 

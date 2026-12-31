@@ -49,6 +49,9 @@ public class Resume {
 
     private Integer completionScore = 0;
 
+    @Builder.Default
+    private Boolean isActive = true;
+
     @Column(nullable = false, updatable = false)
     @CreationTimestamp
     private LocalDateTime createdAt;

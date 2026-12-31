@@ -1,5 +1,6 @@
 package com.jay.job.controller;
 
+import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.response.PersonalInfoResponse;
 import com.jay.job.dto.response.ResumeResponse;
 import com.jay.job.payload.CreateResumeRequest;
@@ -44,5 +45,38 @@ public class ResumeController {
             @RequestBody @Valid PersonalInfoResponse request
     ) {
         return ResponseEntity.ok(resumeService.updatePersonalInfo(resumeId, candidateId, request));
+    }
+
+    @PatchMapping("/{resumeId}/summary")
+    public ResponseEntity<ResumeResponse> updateSummary(
+            @PathVariable Long resumeId,
+            @RequestHeader("X-User-Id") Long candidateId,
+            @RequestParam String summary
+    ) {
+        return ResponseEntity.ok(resumeService.updateSummary(resumeId, candidateId, summary));
+    }
+
+    @PatchMapping("/{resumeId}/default")
+    public ResponseEntity<ResumeResponse> setDefaultResume(
+            @PathVariable Long resumeId,
+            @RequestHeader("X-User-Id") Long candidateId
+    ) {
+        return ResponseEntity.ok(resumeService.setDefaultResume(resumeId, candidateId));
+    }
+
+    @DeleteMapping("/{resumeId}")
+    public ResponseEntity<ApiResponse> deleteResume(
+            @PathVariable Long resumeId,
+            @RequestHeader("X-User-Id") Long candidateId
+    ) {
+        resumeService.deleteResume(resumeId, candidateId);
+
+        ApiResponse response = new ApiResponse();
+
+        response.setMessage("Resume deleted successfully");
+        response.setStatus(true);
+
+
+        return ResponseEntity.ok(response);
     }
 }
