@@ -31,7 +31,7 @@ public class WorkExperience {
     @Column(nullable = false)
     private String companyName;
 
-    private String companyLogo;
+    private String companyLogoUrl;
 
     @Column(nullable = false)
     private String jobTitle;
