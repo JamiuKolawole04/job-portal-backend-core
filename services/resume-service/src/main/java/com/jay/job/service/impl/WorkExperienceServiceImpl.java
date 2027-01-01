@@ -76,6 +76,9 @@ public class WorkExperienceServiceImpl implements WorkExperienceService {
 
     @Override
     public void deleteWorkExperience(Long resumeId, Long workExperienceId, Long candidateId) {
+        WorkExperience workExperience = getWorkExperienceEntity(workExperienceId);
+        assertOwner(workExperience.getResume(), candidateId);
+        workExperienceRepository.delete(workExperience);
 
     }
 

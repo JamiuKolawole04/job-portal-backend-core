@@ -1,5 +1,6 @@
 package com.jay.job.controller;
 
+import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.response.WorkExperienceResponse;
 import com.jay.job.payload.AddWorkExperienceRequest;
 import com.jay.job.service.WorkExperienceService;
@@ -27,7 +28,33 @@ public class WorkExperienceController {
         return ResponseEntity.status(HttpStatus.CREATED).body(workExperienceService.addWorkExperience(resumeId, candidateId, request));
     }
 
+    @GetMapping
     public ResponseEntity<List<WorkExperienceResponse>> getWorkExperiences(@PathVariable Long resumeId) {
         return ResponseEntity.ok(workExperienceService.getWorkExperiences(resumeId));
+    }
+
+    @PutMapping("/{experienceId}")
+    public ResponseEntity<WorkExperienceResponse> updateWorkExperience(
+            @PathVariable Long resumeId,
+            @PathVariable Long experienceId,
+            @RequestHeader("X-User-Id") Long candidateId,
+            @RequestBody @Valid AddWorkExperienceRequest request
+    ) {
+        return ResponseEntity.ok(workExperienceService.updateWorkExperience(resumeId, candidateId, experienceId, request));
+    }
+
+    @DeleteMapping("/{experienceId}")
+    public ResponseEntity<ApiResponse> deleteWorkExperience(
+            @PathVariable Long resumeId,
+            @PathVariable Long experienceId,
+            @RequestHeader("X-User-Id") Long candidateId
+    ) {
+        workExperienceService.deleteWorkExperience(resumeId, experienceId, candidateId);
+
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setMessage("Work experience successfully deleted.");
+        apiResponse.setStatus(true);
+
+        return ResponseEntity.ok(apiResponse);
     }
 }
