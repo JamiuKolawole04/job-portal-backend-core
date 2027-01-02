@@ -45,7 +45,17 @@ public class ResumeSkillServiceImpl implements ResumeSkillService {
 
     @Override
     public ResumeSkillResponse updateSkill(Long skillId, Long resumeId, Long candidateId, AddResumeSkillRequest request) {
-        return null;
+        ResumeSkill resumeSkill = resumeSkillRepository.findById(skillId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Skill not found"));
+        assertOwner(resumeSkill.getResume(), candidateId);
+
+        resumeSkill.setSkillName(request.getSkillName());
+        resumeSkill.setProficiencyLevel(request.getProficiencyLevel());
+        resumeSkill.setYearOfExperience(request.getYearOfExperience());
+        if (request.getDisplayOrder() != null) {
+            resumeSkill.setDisplayOrder(request.getDisplayOrder());
+        }
+
+        return ResumeMapper.toResumeSkillResponse(resumeSkillRepository.save(resumeSkill));
     }
 
     @Override

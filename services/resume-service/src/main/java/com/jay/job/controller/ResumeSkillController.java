@@ -30,4 +30,14 @@ public class ResumeSkillController {
     public ResponseEntity<List<ResumeSkillResponse>> getSkills(@PathVariable Long resumeId) {
         return ResponseEntity.ok(resumeSkillService.getSkills(resumeId));
     }
+
+    @PutMapping("/{skillId}")
+    public ResponseEntity<ResumeSkillResponse> updateSkill(
+            @PathVariable Long resumeId,
+            @PathVariable Long skillId,
+            @RequestHeader("X-User-Id") Long candidateId,
+            @RequestBody @Valid AddResumeSkillRequest request
+    ) {
+        return ResponseEntity.ok(resumeSkillService.updateSkill(skillId, resumeId,candidateId, request));
+    }
 }
