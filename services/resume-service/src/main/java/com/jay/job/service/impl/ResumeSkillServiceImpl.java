@@ -60,6 +60,10 @@ public class ResumeSkillServiceImpl implements ResumeSkillService {
 
     @Override
     public void deleteSkill(Long skillId, Long resumeId, Long candidateId) {
+        ResumeSkill resumeSkill = resumeSkillRepository.findById(skillId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Skill not found"));
+        assertOwner(resumeSkill.getResume(), candidateId);
+
+        resumeSkillRepository.delete(resumeSkill);
 
     }
 

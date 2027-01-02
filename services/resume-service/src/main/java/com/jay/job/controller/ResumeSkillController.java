@@ -1,5 +1,6 @@
 package com.jay.job.controller;
 
+import com.jay.job.dto.ApiResponse;
 import com.jay.job.dto.response.ResumeSkillResponse;
 import com.jay.job.payload.AddResumeSkillRequest;
 import com.jay.job.service.ResumeSkillService;
@@ -39,5 +40,20 @@ public class ResumeSkillController {
             @RequestBody @Valid AddResumeSkillRequest request
     ) {
         return ResponseEntity.ok(resumeSkillService.updateSkill(skillId, resumeId,candidateId, request));
+    }
+
+    @DeleteMapping("/{skillId}")
+    public ResponseEntity<ApiResponse> deleteSkill(
+            @PathVariable Long resumeId,
+            @PathVariable Long skillId,
+            @RequestHeader("X-User-Id") Long candidateId
+    ) {
+        ApiResponse apiResponse = new ApiResponse();
+        resumeSkillService.deleteSkill(skillId, resumeId, candidateId);
+
+        apiResponse.setMessage("Skill deleted successfully");
+        apiResponse.setStatus(true);
+
+        return ResponseEntity.ok(apiResponse);
     }
 }
