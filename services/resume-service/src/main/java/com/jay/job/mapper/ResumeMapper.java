@@ -2,8 +2,10 @@ package com.jay.job.mapper;
 
 import com.jay.job.dto.response.PersonalInfoResponse;
 import com.jay.job.dto.response.ResumeResponse;
+import com.jay.job.dto.response.ResumeSkillResponse;
 import com.jay.job.model.PersonalInfo;
 import com.jay.job.model.Resume;
+import com.jay.job.model.ResumeSkill;
 
 public class ResumeMapper {
     public static PersonalInfoResponse toPersonalInfoResponse(PersonalInfo personalInfo) {
@@ -45,5 +47,19 @@ public class ResumeMapper {
         resumeResponse.setUpdatedAt(resume.getUpdatedAt());
 
         return resumeResponse;
+    }
+
+    public static ResumeSkillResponse toResumeSkillResponse(ResumeSkill resumeSkill) {
+        if (resumeSkill == null) {
+            return null;
+        }
+        ResumeSkillResponse resumeSkillResponse = new ResumeSkillResponse();
+        resumeSkillResponse.setId(resumeSkill.getId());
+        resumeSkillResponse.setSkillName(resumeSkill.getSkillName());
+        resumeSkillResponse.setProficiencyLevel(resumeSkill.getProficiencyLevel());
+        resumeSkillResponse.setYearOfExperience(resumeSkill.getYearOfExperience());
+        resumeSkillResponse.setDisplayOrder(resumeSkill.getDisplayOrder());
+
+        return resumeSkillResponse;
     }
 }
