@@ -40,7 +40,7 @@ public class ResumeSkillServiceImpl implements ResumeSkillService {
 
     @Override
     public List<ResumeSkillResponse> getSkills(Long resumeId) {
-        return List.of();
+        return resumeSkillRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId).stream().map(ResumeMapper::toResumeSkillResponse).toList();
     }
 
     @Override
